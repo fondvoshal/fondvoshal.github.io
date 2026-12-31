@@ -9,10 +9,10 @@
  *   - never touches the films (they are large and are streamed in pieces by the browser's own player);
  *   - never touches anything of another site.
  */
-const VERSION = '4228d50b99df'
+const VERSION = 'e51657631f08'
 const CACHE = `voshal-web-${VERSION}`
 /** Files of the package, relative to the folder the app is published in. «./» is the page itself. */
-const FILES = ["./","assets/alegreya-cyrillic-wght-normal-CU5lb38f.woff2","assets/alegreya-latin-wght-normal-BG9rTJo4.woff2","assets/index-DMkMr1Bq.css","assets/index-DiS2ymlI.js","assets/onest-cyrillic-wght-normal-DayYxulF.woff2","assets/onest-latin-wght-normal-Dun_Rd-l.woff2","assets/onest-math-wght-normal-Bl4ZGkZl.woff2","assets/onest-symbols-wght-normal-DxQzqQfC.woff2","assets/web-BK-Kmy0m.js","assets/web-Cef2iJyW.js","assets/web-cWV7jll9.js","assets/web-urmLTLMW.js","assets/web-wY4x_-V5.js","brand/hero.jpg","brand/voshal-logo.webp","brand/voshal-sbp-qr.png","icons/icon-192.png","manifest.webmanifest","projects/bedding.jpg","projects/bread.jpg","projects/hot-meals.webp","projects/kids-clothes.webp","projects/orphans.jpg","projects/tarps.webp","projects/tents.jpg","projects/water.jpg"]
+const FILES = ["./","assets/alegreya-cyrillic-wght-normal-CU5lb38f.woff2","assets/alegreya-latin-wght-normal-BG9rTJo4.woff2","assets/index-30hPzQVE.js","assets/index-DMkMr1Bq.css","assets/onest-cyrillic-wght-normal-DayYxulF.woff2","assets/onest-latin-wght-normal-Dun_Rd-l.woff2","assets/onest-math-wght-normal-Bl4ZGkZl.woff2","assets/onest-symbols-wght-normal-DxQzqQfC.woff2","assets/web-63pCO3OX.js","assets/web-Bfr9x1kg.js","assets/web-Chzp0rNr.js","assets/web-DfnpIfS_.js","assets/web-DsXSJcGI.js","brand/hero.jpg","brand/voshal-logo.webp","brand/voshal-sbp-qr.png","icons/icon-192.png","manifest.webmanifest","projects/bedding.jpg","projects/bread.jpg","projects/hot-meals.webp","projects/kids-clothes.webp","projects/orphans.jpg","projects/tarps.webp","projects/tents.jpg","projects/water.jpg"]
 
 const SCOPE = new URL('./', self.location.href)
 const SHELL = SCOPE.href
