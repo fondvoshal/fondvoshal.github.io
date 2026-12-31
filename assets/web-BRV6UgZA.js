@@ -1,0 +1,1 @@
+import{rt as e}from"./index-BrtqThir.js";var t=class extends e{async show(e){}async hide(e){}};export{t as SplashScreenWeb};

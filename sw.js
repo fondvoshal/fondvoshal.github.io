@@ -9,15 +9,16 @@
  *   - never touches the films (they are large and are streamed in pieces by the browser's own player);
  *   - never touches anything of another site.
  */
-const VERSION = '5a153879dc95'
+const VERSION = 'cd5cd07584da'
 const CACHE = `voshal-web-${VERSION}`
 /** Files of the package, relative to the folder the app is published in. «./» is the page itself. */
-const FILES = ["./","assets/alegreya-cyrillic-wght-normal-CU5lb38f.woff2","assets/alegreya-latin-wght-normal-BG9rTJo4.woff2","assets/index-C8NyXi15.css","assets/index-kP2R0Rre.js","assets/onest-cyrillic-wght-normal-DayYxulF.woff2","assets/onest-latin-wght-normal-Dun_Rd-l.woff2","assets/onest-math-wght-normal-Bl4ZGkZl.woff2","assets/onest-symbols-wght-normal-DxQzqQfC.woff2","assets/web-C6hR4g7j.js","assets/web-D5uXi-GM.js","assets/web-Dd8Bk6u9.js","assets/web-DhoG7L5C.js","assets/web-DmcaHuGF.js","brand/hero.jpg","brand/voshal-logo.webp","brand/voshal-sbp-qr.png","icons/icon-192.png","manifest.webmanifest","projects/bedding.jpg","projects/bread.jpg","projects/hot-meals.webp","projects/kids-clothes.webp","projects/orphans.jpg","projects/tarps.webp","projects/tents.jpg","projects/water.jpg"]
+const FILES = ["./","assets/alegreya-cyrillic-wght-normal-CU5lb38f.woff2","assets/alegreya-latin-wght-normal-BG9rTJo4.woff2","assets/index-BrtqThir.js","assets/index-DMkMr1Bq.css","assets/onest-cyrillic-wght-normal-DayYxulF.woff2","assets/onest-latin-wght-normal-Dun_Rd-l.woff2","assets/onest-math-wght-normal-Bl4ZGkZl.woff2","assets/onest-symbols-wght-normal-DxQzqQfC.woff2","assets/web-BRV6UgZA.js","assets/web-BaXIaECC.js","assets/web-CFy8Qv1b.js","assets/web-CWeBoARp.js","assets/web-Vk7BuIHY.js","brand/hero.jpg","brand/voshal-logo.webp","brand/voshal-sbp-qr.png","icons/icon-192.png","manifest.webmanifest","projects/bedding.jpg","projects/bread.jpg","projects/hot-meals.webp","projects/kids-clothes.webp","projects/orphans.jpg","projects/tarps.webp","projects/tents.jpg","projects/water.jpg"]
 
 const SCOPE = new URL('./', self.location.href)
 const SHELL = SCOPE.href
 const FILM = /\.(?:mp4|m4v|webm)$/i
 const CONTENT_DATA = new URL('content/data.json', SCOPE).pathname
+const CONTENT_ACCESS = new URL('content/access.json', SCOPE).pathname
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -51,6 +52,8 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin || !url.href.startsWith(SCOPE.href)) return
   // What the foundation saved in its control panel: always the newest (the page keeps its own last copy for offline).
   if (url.pathname === CONTENT_DATA) return
+  // The sign-in record of the control panel: never an older copy.
+  if (url.pathname === CONTENT_ACCESS) return
   // Films: the browser asks for them in pieces (Range) and plays while loading. Left entirely to the network.
   if (request.headers.has('range') || FILM.test(url.pathname)) return
 
