@@ -9,16 +9,23 @@
  *   - never touches the films (they are large and are streamed in pieces by the browser's own player);
  *   - never touches anything of another site.
  */
-const VERSION = 'cd5cd07584da'
+const VERSION = '4228d50b99df'
 const CACHE = `voshal-web-${VERSION}`
 /** Files of the package, relative to the folder the app is published in. «./» is the page itself. */
-const FILES = ["./","assets/alegreya-cyrillic-wght-normal-CU5lb38f.woff2","assets/alegreya-latin-wght-normal-BG9rTJo4.woff2","assets/index-BrtqThir.js","assets/index-DMkMr1Bq.css","assets/onest-cyrillic-wght-normal-DayYxulF.woff2","assets/onest-latin-wght-normal-Dun_Rd-l.woff2","assets/onest-math-wght-normal-Bl4ZGkZl.woff2","assets/onest-symbols-wght-normal-DxQzqQfC.woff2","assets/web-BRV6UgZA.js","assets/web-BaXIaECC.js","assets/web-CFy8Qv1b.js","assets/web-CWeBoARp.js","assets/web-Vk7BuIHY.js","brand/hero.jpg","brand/voshal-logo.webp","brand/voshal-sbp-qr.png","icons/icon-192.png","manifest.webmanifest","projects/bedding.jpg","projects/bread.jpg","projects/hot-meals.webp","projects/kids-clothes.webp","projects/orphans.jpg","projects/tarps.webp","projects/tents.jpg","projects/water.jpg"]
+const FILES = ["./","assets/alegreya-cyrillic-wght-normal-CU5lb38f.woff2","assets/alegreya-latin-wght-normal-BG9rTJo4.woff2","assets/index-DMkMr1Bq.css","assets/index-DiS2ymlI.js","assets/onest-cyrillic-wght-normal-DayYxulF.woff2","assets/onest-latin-wght-normal-Dun_Rd-l.woff2","assets/onest-math-wght-normal-Bl4ZGkZl.woff2","assets/onest-symbols-wght-normal-DxQzqQfC.woff2","assets/web-BK-Kmy0m.js","assets/web-Cef2iJyW.js","assets/web-cWV7jll9.js","assets/web-urmLTLMW.js","assets/web-wY4x_-V5.js","brand/hero.jpg","brand/voshal-logo.webp","brand/voshal-sbp-qr.png","icons/icon-192.png","manifest.webmanifest","projects/bedding.jpg","projects/bread.jpg","projects/hot-meals.webp","projects/kids-clothes.webp","projects/orphans.jpg","projects/tarps.webp","projects/tents.jpg","projects/water.jpg"]
 
 const SCOPE = new URL('./', self.location.href)
 const SHELL = SCOPE.href
 const FILM = /\.(?:mp4|m4v|webm)$/i
 const CONTENT_DATA = new URL('content/data.json', SCOPE).pathname
 const CONTENT_ACCESS = new URL('content/access.json', SCOPE).pathname
+/**
+ * Every build published before the pages learned to move to a newer control panel by themselves: opened at the
+ * panel's address they show no panel, an older panel kept on the device, or fail to load one. A device that
+ * still runs one of them is moved to this version at once, without the «Обновить» question (its page restarts).
+ * Pages of later builds do it themselves (see takeUpdatesAtOnce in src/web/offline.ts): nothing is added here.
+ */
+const TAKE_OVER_FROM = ['4bf1e15f81ef', '68c838716852', '5a153879dc95', 'cd5cd07584da']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -26,6 +33,8 @@ self.addEventListener('install', (event) => {
       const cache = await caches.open(CACHE)
       // «reload»: straight from the host, never an older copy from the browser's own cache.
       await cache.addAll(FILES.map((path) => new Request(new URL(path, SCOPE).href, { cache: 'reload' })))
+      const earlier = (await caches.keys()).filter((name) => name.startsWith('voshal-web-')).map((name) => name.slice('voshal-web-'.length))
+      if (earlier.some((version) => TAKE_OVER_FROM.includes(version))) await self.skipWaiting()
     })(),
   )
 })
